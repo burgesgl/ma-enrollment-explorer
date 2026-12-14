@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="150" viewBox="0 0 960 150" role="img" aria-label="The Enrollment Hermald: Massachusetts school enrollment, 1992 to 2026">
+  <rect width="960" height="150" fill="#13294b"/>
+  <text x="480" y="72" text-anchor="middle" font-family="Playfair Display, Georgia, 'Times New Roman', serif" font-weight="800" font-size="52" fill="#f4ead0">The Enrollment Hermald</text>
+  <line x1="40" y1="96" x2="920" y2="96" stroke="#c9a227" stroke-width="1"/>
+  <text x="40" y="120" font-family="'Libre Franklin', 'Helvetica Neue', Arial, sans-serif" font-weight="600" font-size="14" fill="#e0c56a">Massachusetts school enrollment</text>
+  <text x="480" y="120" text-anchor="middle" font-family="'Libre Franklin', 'Helvetica Neue', Arial, sans-serif" font-weight="600" font-size="14" fill="#e0c56a">School years 1991-92 to 2025-26</text>
+  <text x="920" y="120" text-anchor="end" font-family="'Libre Franklin', 'Helvetica Neue', Arial, sans-serif" font-weight="600" font-size="14" fill="#e0c56a">Source: DESE</text>
+  <line x1="0" y1="143" x2="960" y2="143" stroke="#c9a227" stroke-width="2"/>
+  <line x1="0" y1="148" x2="960" y2="148" stroke="#c9a227" stroke-width="2"/>
+</svg>

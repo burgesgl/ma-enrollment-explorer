@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Enrollment Hermald · Massachusetts school enrollment, 1992 to 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Playfair+Display:wght@700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <h1>The Enrollment Hermald</h1>
+    <div class="dateline">
+      <span>Massachusetts school enrollment</span>
+      <span>School years 1991-92 to 2025-26</span>
+      <span>3,296 schools, districts and collaboratives</span>
+      <span>Source: DESE</span>
+    </div>
+  </div>
+</header>
+
+<main class="viz-root" id="app">
+  <section class="lead">
+    <div>
+      <p class="kicker" id="lead-kicker">Today's lead</p>
+      <h2 class="headline" id="lead-headline">Enrollment, place by place</h2>
+      <div class="lede" id="lead-lede"></div>
+    </div>
+    <aside class="sidebar" aria-label="How to use this page">
+      <h2>How to read this edition</h2>
+      <ul>
+        <li><b>Places:</b> type a district, school or code. Up to 8 at once.</li>
+        <li><b>Measures:</b> add one, or pick a quick set like race or grades.</li>
+        <li><b>Over time</b> draws lines or bars by year. <b>One year</b> compares places side by side.</li>
+        <li><b>Change since first year</b> shows growth or decline instead of counts.</li>
+        <li>Hover a chart for exact numbers. Each chart can be saved as a picture, and the link button keeps your view.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <div class="section-head">Choose your story <span>Every change redraws the charts below</span></div>
+  <section class="filters" aria-label="Chart settings">
+    <div class="filter-block places">
+      <label for="place-search">Places</label>
+      <div class="search-row">
+        <select id="place-type" aria-label="Kind of place">
+          <option value="">All</option>
+          <option value="District">Districts</option>
+          <option value="School">Schools</option>
+          <option value="Collaborative">Collaboratives</option>
+          <option value="State">State</option>
+        </select>
+        <div class="search-wrap">
+          <input id="place-search" type="search" autocomplete="off" placeholder="Type a district, school or code" aria-autocomplete="list" aria-controls="place-results">
+          <ul id="place-results" class="results" role="listbox" hidden></ul>
+        </div>
+      </div>
+      <div id="place-chips" class="chips" aria-live="polite"></div>
+    </div>
+
+    <div class="filter-block measures">
+      <label for="measure-add">Measures</label>
+      <div class="search-row">
+        <select id="measure-add"><option value="">Add a measure…</option></select>
+        <select id="preset" aria-label="Quick sets">
+          <option value="">Quick sets…</option>
+          <option value="total">Total enrollment</option>
+          <option value="race">Race/ethnicity mix</option>
+          <option value="gender">Gender</option>
+          <option value="grades">Students per grade</option>
+          <option value="pops">Selected populations (%)</option>
+          <option value="income">Income measures (%)</option>
+        </select>
+      </div>
+      <div id="measure-chips" class="chips" aria-live="polite"></div>
+    </div>
+
+    <div class="filter-block small">
+      <span class="label">View</span>
+      <div class="seg" role="radiogroup" aria-label="View">
+        <button type="button" data-view="trend" role="radio">Over time</button>
+        <button type="button" data-view="year" role="radio">One year</button>
+      </div>
+    </div>
+
+    <div class="filter-block small" id="years-trend">
+      <span class="label">Years</span>
+      <div class="search-row">
+        <select id="year-from" aria-label="From school year"></select>
+        <span class="to">to</span>
+        <select id="year-to" aria-label="To school year"></select>
+      </div>
+    </div>
+
+    <div class="filter-block small" id="years-one" hidden>
+      <label for="year-one">School year</label>
+      <select id="year-one"></select>
+    </div>
+
+    <div class="filter-block small">
+      <span class="label">Chart</span>
+      <div class="seg" role="radiogroup" aria-label="Chart style" id="style-seg"></div>
+    </div>
+
+    <div class="filter-block small" id="mode-block">
+      <label for="mode">Show</label>
+      <select id="mode">
+        <option value="value">Values</option>
+        <option value="change">Change since first year</option>
+      </select>
+    </div>
+  </section>
+
+  <div id="notes" class="notes" hidden></div>
+  <div class="section-head">The charts <span id="charts-count"></span></div>
+  <div id="charts" class="charts"></div>
+
+  <section class="actions">
+    <button type="button" id="dl-csv">Download chart data (CSV)</button>
+    <button type="button" id="copy-link">Copy link to this view</button>
+    <span id="action-msg" role="status"></span>
+  </section>
+
+  <footer class="foot">
+    <p><b>The Enrollment Hermald</b> · Data through 2025-26</p>
+    <p>Source: Massachusetts DESE, “Enrollment: Grade, Race/Ethnicity, Gender, and Selected Populations” export (downloaded Dec 14, 2026). A school year is labeled by its spring, so 2026 means 2025-26, counted on October 1. Race, gender and percent figures are DESE's own, rounded to one decimal. See the README for what changed in the data over the years.</p>
+  </footer>
+  <div id="tooltip" class="tooltip" role="status" hidden></div>
+</main>
+
+<script src="app.js"></script>
+<script src="data/index.js"></script>
+<script>ENR.start();</script>
+</body>
+</html>

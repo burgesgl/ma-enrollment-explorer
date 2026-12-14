@@ -1,0 +1,39 @@
+measure,label,group,unit,years_reported,note
+TOTAL_CNT,Total enrollment,Enrollment,students,1994-2026,
+PK_CNT,Pre-kindergarten,Grade,students,"1994-2006, 2009-2026",
+K_CNT,Kindergarten,Grade,students,1994-2026,
+G1_CNT,Grade 1,Grade,students,1994-2026,
+G2_CNT,Grade 2,Grade,students,1994-2026,
+G3_CNT,Grade 3,Grade,students,1994-2026,
+G4_CNT,Grade 4,Grade,students,1994-2026,
+G5_CNT,Grade 5,Grade,students,1994-2026,
+G6_CNT,Grade 6,Grade,students,"1994-2006, 2009-2026",
+G7_CNT,Grade 7,Grade,students,"1994-2006, 2009-2026",
+G8_CNT,Grade 8,Grade,students,"1994-2006, 2009-2026",
+G9_CNT,Grade 9,Grade,students,"1994-2006, 2009-2026",
+G10_CNT,Grade 10,Grade,students,"1994-2006, 2009-2026",
+G11_CNT,Grade 11,Grade,students,"1994-2006, 2009-2026",
+G12_CNT,Grade 12,Grade,students,"1994-2006, 2009-2026",
+SP_CNT,Special education beyond grade 12,Grade,students,2003-2026,"Not reported before 2003, so earlier grade columns don't sum to the total."
+AIAN_PCT,American Indian or Alaska Native,Race/ethnicity,percent (0-100),"1995-1998, 2000-2026",
+AS_PCT,Asian,Race/ethnicity,percent (0-100),1994-2026,
+BAA_PCT,Black or African American,Race/ethnicity,percent (0-100),1994-2026,
+HL_PCT,Hispanic or Latino,Race/ethnicity,percent (0-100),1994-2026,
+MNHL_PCT,"Multi-race, not Hispanic or Latino",Race/ethnicity,percent (0-100),2006-2026,Category starts in 2006 (federal race/ethnicity reporting change).
+NHPI_PCT,Native Hawaiian or Pacific Islander,Race/ethnicity,percent (0-100),2006-2026,Category starts in 2006 (federal race/ethnicity reporting change).
+WH_PCT,White,Race/ethnicity,percent (0-100),1994-2026,
+FE_PCT,Female,Gender,percent (0-100),1994-2026,
+MA_PCT,Male,Gender,percent (0-100),1994-2026,
+NB_PCT,Nonbinary,Gender,percent (0-100),2019-2026,Category starts in 2019.
+EL_CNT,English learners,Selected populations,students,"1993, 1995-1998, 2000-2026",
+EL_PCT,English learners,Selected populations,percent (0-100),"1993, 1995-1998, 2000-2026",
+FLNE_CNT,First language not English,Selected populations,students,1992-2026,
+FLNE_PCT,First language not English,Selected populations,percent (0-100),1992-2026,
+HN_CNT,High needs,Selected populations,students,2013-2026,Starts in 2013.
+HN_PCT,High needs,Selected populations,percent (0-100),2013-2026,Starts in 2013.
+LI_CNT,Low income,Selected populations,students,"1992-2014, 2022-2026","Two different measures share this name: free/reduced-price meal eligibility through 2014, and DESE's broader 'low income' definition from 2022 on. Blank 2015-2021. Not comparable across the gap."
+LI_PCT,Low income,Selected populations,percent (0-100),"1992-2014, 2022-2026","Two different measures share this name: free/reduced-price meal eligibility through 2014, and DESE's broader 'low income' definition from 2022 on. Blank 2015-2021. Not comparable across the gap."
+ECD_CNT,Economically disadvantaged,Selected populations,students,2015-2021,"2015-2021 only. Based on state program participation (SNAP, TAFDC, foster care, MassHealth). Not comparable to low income."
+ECD_PCT,Economically disadvantaged,Selected populations,percent (0-100),2015-2021,"2015-2021 only. Based on state program participation (SNAP, TAFDC, foster care, MassHealth). Not comparable to low income."
+SWD_CNT,Students with disabilities,Selected populations,students,"1995-1998, 2000-2026",
+SWD_PCT,Students with disabilities,Selected populations,percent (0-100),"1995-1998, 2000-2026",
