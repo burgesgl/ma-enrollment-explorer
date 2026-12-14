@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Integration Hermald · 2020 School Integration Inventory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Playfair+Display:wght@700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>
+  #kind-boxes { display: flex; flex-wrap: wrap; gap: 6px 14px; font-family: var(--sans); font-size: 13px; }
+  .kind { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .kind i.box { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+  .filter-block.kinds { flex: 1 1 100%; }
+  .chips .hint { font-size: 13px; color: var(--text-secondary); font-family: var(--sans); }
+  .inv-table { width: 100%; }
+  .inv-table th { white-space: nowrap; }
+  .inv-table td { vertical-align: top; }
+  .inv-table td:first-child { white-space: normal; min-width: 220px; }
+  .inv-table td:nth-child(2), .inv-table td:nth-child(3), .inv-table td:nth-child(4) { text-align: left; white-space: normal; }
+  .inv-table th:nth-child(2), .inv-table th:nth-child(3), .inv-table th:nth-child(4) { text-align: left; }
+  button.sort { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+  button.rowbtn { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--text-primary); cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+  td .sub { display: block; font-size: 12px; color: var(--text-secondary); }
+  tr.inv-detail td { text-align: left; white-space: normal; background: var(--cream); }
+  .detail-box { font-family: var(--serif); font-size: 14px; line-height: 1.5; max-width: 860px; padding: 6px 0 10px; }
+  .detail-box p { margin: 4px 0; }
+  .detail-box a { word-break: break-all; }
+  .pager { display: flex; gap: 12px; align-items: center; font-family: var(--sans); font-size: 13px; margin-top: 10px; }
+  .missing { font-weight: 700; }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <h1>The Integration Hermald</h1>
+    <div class="dateline">
+      <span>School Integration Inventory, 2020</span>
+      <span>907 districts and charters in 48 states</span>
+      <span>Enrollment from NCES, 2018-19</span>
+      <span>Publisher: <b class="missing">not named in the file</b></span>
+    </div>
+  </div>
+</header>
+
+<main class="viz-root" id="app">
+  <section class="lead">
+    <div>
+      <p class="kicker" id="lead-kicker">The whole inventory</p>
+      <h2 class="headline" id="lead-headline">School integration, place by place</h2>
+      <div class="lede" id="lead-lede"></div>
+    </div>
+    <aside class="sidebar" aria-label="How to use this page">
+      <h2>How to read this edition</h2>
+      <ul>
+        <li>Each row is a district or charter that had at least one of four things in 2020: an <b>open federal court order</b>, an <b>active voluntary agreement</b> with the federal government, a <b>desegregation plan it reported to the Civil Rights Data Collection</b>, or a <b>voluntary integration policy</b>.</li>
+        <li>Untick a kind to drop the places that only have that kind.</li>
+        <li>Tap a name in the list for its description and sources.</li>
+        <li>The link button keeps your view.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <div class="section-head">Choose your story <span>Every change redraws the charts below</span></div>
+  <section class="filters" aria-label="Filters">
+    <div class="filter-block kinds">
+      <span class="label">Show places with</span>
+      <div id="kind-boxes"></div>
+    </div>
+    <div class="filter-block places">
+      <label for="state-add">States</label>
+      <select id="state-add"><option value="">Add a state…</option></select>
+      <div id="state-chips" class="chips" aria-live="polite"></div>
+    </div>
+    <div class="filter-block places">
+      <label for="search">Name or city</label>
+      <input id="search" type="search" autocomplete="off" placeholder="Type a district, charter or city">
+    </div>
+    <div class="filter-block small">
+      <label for="strategy">How the policy works</label>
+      <select id="strategy"><option value="">Any approach</option></select>
+      <p class="hint" id="strategy-note" hidden>Only voluntary policies list an approach, so this shows policies only.</p>
+    </div>
+    <div class="filter-block small">
+      <label for="type">Kind of organization</label>
+      <select id="type">
+        <option value="">All</option>
+        <option value="District">Districts</option>
+        <option value="Charter">Charters</option>
+        <option value="Regional agency">Regional agencies</option>
+        <option value="District collaborative">District collaboratives</option>
+      </select>
+    </div>
+    <div class="filter-block small">
+      <label for="locale">Kind of community</label>
+      <select id="locale">
+        <option value="">All</option>
+        <option value="City">City</option>
+        <option value="Suburb">Suburb</option>
+        <option value="Town">Town</option>
+        <option value="Rural">Rural</option>
+      </select>
+    </div>
+    <div class="filter-block small">
+      <span class="label">Start over</span>
+      <button type="button" id="reset">Clear filters</button>
+    </div>
+  </section>
+
+  <div class="section-head">The charts</div>
+  <div id="charts" class="charts"></div>
+
+  <section class="actions">
+    <button type="button" id="dl-csv">Download this list (CSV)</button>
+    <button type="button" id="copy-link">Copy link to this view</button>
+    <span id="action-msg" role="status"></span>
+  </section>
+
+  <footer class="foot">
+    <p><b>The Integration Hermald</b> · 2020 School Integration Inventory</p>
+    <p>Court orders come from ProPublica's 2014 survey of desegregation orders, voluntary agreements from the U.S. Department of Education, self-reported plans from the 2015-16 Civil Rights Data Collection, and enrollment from NCES for 2018-19, as the inventory itself lists them. The file doesn't say who put the inventory together: <b class="missing">publisher and title missing from the source file</b>. This page has its own data and shares nothing with the enrollment page. Column notes are in INTEGRATION_DICTIONARY.md.</p>
+  </footer>
+  <div id="tooltip" class="tooltip" role="status" hidden></div>
+</main>
+
+<script src="integration.js"></script>
+<script src="data.js"></script>
+<script>INV.start();</script>
+</body>
+</html>

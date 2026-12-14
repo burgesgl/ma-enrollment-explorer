@@ -54,6 +54,17 @@ The full list is in the [data dictionary](DATA_DICTIONARY.md).
 
 That rebuilds every file in `data/clean/` and the chart page's data in `docs/data/`.
 
+### A second, separate edition: The Integration Hermald
+
+`docs/integration/index.html` is its own page for the 2020 School Integration Inventory: 907 districts and charters in 48 states with an open federal court order, an active voluntary agreement, a desegregation plan reported to the federal Civil Rights Data Collection, or a voluntary integration policy. It has its own data and doesn't touch the enrollment page.
+
+- Filter by kind, state, name, how a policy works, kind of organization and kind of community.
+- Charts show where they are, when the orders, agreements and policies started, and who's enrolled next to all 907.
+- Tap any name in the list for the inventory's description and its sources.
+- **The inventory's publisher isn't named in the file.** See [INTEGRATION_DICTIONARY.md](INTEGRATION_DICTIONARY.md) for every column and gap.
+
+To rebuild it from a new copy: `python3 scripts/clean_integration.py path/to/inventory.csv`.
+
 ### What's in the folders
 
 ```
@@ -63,6 +74,11 @@ docs/index.html, app.js, style.css       the chart page
 docs/data/index.js                       state, district and collaborative data for the page
 docs/data/schools/<district code>.js     school data, loaded when you pick a school
 scripts/clean.py                         turns the raw export into everything above
+
+data/raw/school_integration_inventory_2020.csv   the integration inventory, as shared
+data/clean/integration/inventory.csv             its cleaned table
+docs/integration/                                its own page and data
+scripts/clean_integration.py                     rebuilds the two above
 ```
 
 ### Credits
