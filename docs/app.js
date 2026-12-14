@@ -28,7 +28,7 @@
     META = meta;
     meta.measures.forEach(function (m, i) { MI[m.key] = i; MEAS[m.key] = m; });
     meta.orgs.forEach(function (o) {
-      ORG[o[0]] = { code: o[0], name: o[1], type: o[2], dist: o[3], distName: o[4], first: o[5], last: o[6] };
+      ORG[o[0]] = { code: o[0], name: o[0] === "00000000" ? "Massachusetts" : o[1], type: o[2], dist: o[3], distName: o[4], first: o[5], last: o[6] };
     });
   }
   function load(obj) { for (var k in obj) RAW[k] = obj[k]; }
@@ -71,10 +71,10 @@
   function defaults() {
     var ys = META.years;
     return {
-      places: [{ c: "02810000", s: 1 }, { c: "01370000", s: 2 }, { c: "00610000", s: 3 }].filter(function (p) { return ORG[p.c]; }),
+      places: [{ c: "00000000", s: 1 }].filter(function (p) { return ORG[p.c]; }),
       measures: [{ k: "TOTAL_CNT", s: 1 }],
       view: "trend", style: "line", ystyle: "grouped", mode: "value",
-      from: Math.max(ys[0], ys[ys.length - 1] - 20), to: ys[ys.length - 1], year: ys[ys.length - 1]
+      from: ys[0], to: ys[ys.length - 1], year: ys[ys.length - 1]
     };
   }
   function encode() {

@@ -25,7 +25,7 @@ The Hub describes the file as covering "all Massachusetts public schools and dis
 | School | 64,840 | Individual schools |
 | Collaborative | 377 | Educational collaboratives, 2012 on |
 
-3,296 places in all. Each code always carries one name and one type. Codes are 8 digits and keep their leading zeros in the cleaned files (Springfield is `02810000`). A school's first four digits match its district's.
+3,296 places in all. Each code always carries one name and one type. Codes are 8 digits and keep their leading zeros in the cleaned files (the state total is `00000000`). A school's first four digits match its district's.
 
 ## Identifier columns
 

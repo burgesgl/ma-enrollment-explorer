@@ -31,7 +31,7 @@ Then:
 3. **Over time** draws lines or bars across the years you pick. **One year** puts places side by side, as grouped or stacked bars.
 4. **Change since first year** swaps counts for growth or decline, so a district of 2,000 and one of 20,000 sit on the same scale.
 5. **Hover** for exact numbers, open **Show the numbers** under any chart for the table, save any chart as a picture, or download the chart's data as a CSV.
-6. **Copy link** keeps the exact view, so you can send someone straight to "Springfield, Holyoke and Chicopee, English learners, 2010 to 2026."
+6. **Copy link** keeps the exact view, so you can send someone straight to the exact places, measures and years you picked.
 
 Counts and percents never share a chart, so picking both gives you two charts.
 
