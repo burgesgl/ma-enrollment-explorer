@@ -4,7 +4,7 @@ The 2020 School Integration Inventory, cleaned. This is a separate dataset from 
 
 ## Where it comes from
 
-- **Publisher and title of the inventory: missing from the source file.** The CSV Lee shared doesn't name who built it. Fill this in once it's known; nothing here guesses at it.
+- **Publisher and title of the inventory: missing from the source file.** The shared CSV doesn't name who built it. Fill this in once it's known; nothing here guesses at it.
 - The inventory names its own sources in three columns, and the page keeps them:
   - Open federal court orders: ProPublica's 2014 survey of school desegregation orders (561 rows cite it).
   - Active voluntary agreements: U.S. Department of Education (201 rows).
